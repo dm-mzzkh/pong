@@ -1,0 +1,110 @@
+[gd_scene load_steps=11 format=3 uid="uid://c1oa1stwr6gl7"]
+
+[ext_resource type="Script" path="res://ball.gd" id="1_vnjhq"]
+[ext_resource type="Script" path="res://game.gd" id="1_wtga5"]
+[ext_resource type="Script" path="res://player.gd" id="2_nta3c"]
+[ext_resource type="PackedScene" uid="uid://ceojd11b6wa2c" path="res://bot.tscn" id="5_rrb5r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_nxdlq"]
+size = Vector2(12, 12)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kovtt"]
+size = Vector2(24, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ew3s0"]
+size = Vector2(66, 664)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_a7m5u"]
+size = Vector2(1280, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5jhoy"]
+size = Vector2(1280, 16)
+
+[sub_resource type="LabelSettings" id="LabelSettings_a3mqm"]
+font_size = 60
+
+[node name="game" type="Node2D"]
+script = ExtResource("1_wtga5")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+offset_left = 568.0
+offset_top = -8.0
+offset_right = 584.0
+offset_bottom = 656.0
+color = Color(0.568627, 0.568627, 0.568627, 1)
+
+[node name="ball" type="CharacterBody2D" parent="."]
+position = Vector2(576, 384)
+collision_layer = 3
+script = ExtResource("1_vnjhq")
+
+[node name="ColorRect" type="ColorRect" parent="ball"]
+offset_left = -6.0
+offset_top = -6.0
+offset_right = 6.0
+offset_bottom = 6.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ball"]
+shape = SubResource("RectangleShape2D_nxdlq")
+
+[node name="player" type="StaticBody2D" parent="."]
+position = Vector2(64, 320)
+script = ExtResource("2_nta3c")
+
+[node name="ColorRect" type="ColorRect" parent="player"]
+offset_left = -24.0
+offset_top = -64.0
+offset_bottom = 64.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="player"]
+position = Vector2(-12, 0)
+shape = SubResource("RectangleShape2D_kovtt")
+
+[node name="botb" parent="." instance=ExtResource("5_rrb5r")]
+
+[node name="gatea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gatea"]
+position = Vector2(-32, 324.5)
+shape = SubResource("RectangleShape2D_ew3s0")
+
+[node name="gateb" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="gateb"]
+position = Vector2(1184, 324)
+shape = SubResource("RectangleShape2D_ew3s0")
+
+[node name="wall" type="StaticBody2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wall"]
+position = Vector2(576, -8)
+shape = SubResource("RectangleShape2D_a7m5u")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="wall"]
+position = Vector2(576, 656)
+shape = SubResource("RectangleShape2D_5jhoy")
+
+[node name="scorea" type="Label" parent="."]
+offset_left = 440.0
+offset_right = 568.0
+offset_bottom = 74.0
+text = "0"
+label_settings = SubResource("LabelSettings_a3mqm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="scoreb" type="Label" parent="."]
+offset_left = 584.0
+offset_right = 712.0
+offset_bottom = 83.0
+text = "0"
+label_settings = SubResource("LabelSettings_a3mqm")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="body_entered" from="gatea" to="ball" method="_on_gatea_body_entered"]
+[connection signal="body_entered" from="gateb" to="ball" method="_on_gateb_body_entered"]
